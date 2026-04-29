@@ -1,81 +1,44 @@
-import { getCountryTaxProfile } from "@/lib/taxPolicy";
+export type SettingsPanel = "portfolio" | "preferences";
 
-export type CostBasisMethod = "FIFO" | "LIFO" | "HIFO";
-export type SettingsPanel = "portfolio" | "costBasis" | "tax" | "preferences" | "rules";
-
+/**
+ * App-wide user preferences persisted to `localStorage`.
+ *
+ * Pure self-custodial portfolio settings — no tax, cost-basis, or
+ * jurisdiction logic. The two currency fields exist because the app
+ * separates *display* (`valuationCurrency`) from any future *quote*
+ * currency requested at API boundaries (`baseCurrency`); both are
+ * driven by the same Settings dropdown today.
+ */
 export type AppSettings = {
   portfolioName: string;
+  /** ISO 4217 code shown in dashboards (USD, NOK, EUR, GBP, …). */
   valuationCurrency: string;
+  /** Currency code passed to backend price endpoints. Mirrors `valuationCurrency` by default. */
   baseCurrency: string;
-  homeCountry: string;
+  /** IANA timezone string, e.g. `Europe/Oslo`. */
   timezone: string;
-  taxYearStartDay: number;
-  taxYearStartMonth: string;
-  lockTransactionsBefore: string;
+  /** Hide assets whose USD-equivalent value falls below this threshold. */
   dustThreshold: number;
-  costBasisMethod: CostBasisMethod;
-  walletBasedCostTracking: boolean;
-  realizeCryptoToCrypto: boolean;
-  realizeLiquidityTransactions: boolean;
-  realizeTransferFees: boolean;
-  treatTransferFeesAsDeductible: boolean;
-  treatOtherGainsAsCapitalGains: boolean;
-  treatCashbacksAsZeroCostDeposits: boolean;
-  treatAirdropsAsIncome: boolean;
-  treatForksAsIncome: boolean;
-  treatMiningAsIncome: boolean;
-  treatRewardsAsIncome: boolean;
+  /** Roll up exchange fills inside a short window in the activity feed. */
   groupTradeFills: boolean;
+  /** Hide suspected scam/spam tokens from summary dashboards. */
   automaticSpamFiltering: boolean;
+  /** Refresh on-chain data automatically when the app opens. */
   syncOnStartup: boolean;
 };
 
 const SETTINGS_KEY = "portfolio.app.settings.v1";
 
-export const defaultSettings = (portfolioName = "My Portfolio"): AppSettings => {
-  const profile = getCountryTaxProfile("United States");
-  return {
-    portfolioName,
-    valuationCurrency: profile.defaultBaseCurrency,
-    baseCurrency: profile.defaultBaseCurrency,
-    homeCountry: profile.country,
-    timezone: "UTC",
-    taxYearStartDay: profile.taxYearStartDay,
-    taxYearStartMonth: profile.taxYearStartMonth,
-    lockTransactionsBefore: "",
-    dustThreshold: 10,
-    costBasisMethod: "FIFO",
-    walletBasedCostTracking: true,
-    realizeCryptoToCrypto: true,
-    realizeLiquidityTransactions: false,
-    realizeTransferFees: false,
-    treatTransferFeesAsDeductible: true,
-    treatOtherGainsAsCapitalGains: true,
-    treatCashbacksAsZeroCostDeposits: false,
-    treatAirdropsAsIncome: false,
-    treatForksAsIncome: false,
-    treatMiningAsIncome: false,
-    treatRewardsAsIncome: false,
-    groupTradeFills: true,
-    automaticSpamFiltering: true,
-    syncOnStartup: true,
-  };
-};
-
-export function applyCountryDefaults(
-  settings: AppSettings,
-  country: string
-): AppSettings {
-  const profile = getCountryTaxProfile(country);
-  return {
-    ...settings,
-    homeCountry: profile.country,
-    baseCurrency: profile.defaultBaseCurrency,
-    valuationCurrency: profile.defaultBaseCurrency,
-    taxYearStartDay: profile.taxYearStartDay,
-    taxYearStartMonth: profile.taxYearStartMonth,
-  };
-}
+export const defaultSettings = (portfolioName = "My Portfolio"): AppSettings => ({
+  portfolioName,
+  valuationCurrency: "USD",
+  baseCurrency: "USD",
+  timezone: "UTC",
+  dustThreshold: 10,
+  groupTradeFills: true,
+  automaticSpamFiltering: true,
+  syncOnStartup: true,
+});
 
 export function loadSettings(portfolioName = "My Portfolio"): AppSettings {
   if (typeof window === "undefined") return defaultSettings(portfolioName);
@@ -98,7 +61,6 @@ export function saveSettings(settings: AppSettings): void {
   try {
     window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   } catch {
-    // Ignore storage write failures.
+    // Ignore storage write failures (private mode, quota exceeded, etc.).
   }
 }
-

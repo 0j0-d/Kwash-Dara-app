@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Site Build Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+      margin: 24px auto;
+      max-width: 1000px;
+      padding: 0 16px 40px;
+      color: #111;
+    }
+    h1, h2, h3 { margin-top: 1.25em; }
+    pre {
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      overflow-x: auto;
+      padding: 12px;
+      white-space: pre-wrap;
+    }
+    img {
+      width: 100%;
+      border: 1px solid #d0d7de;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+    .mobile {
+      max-width: 380px;
+    }
+    a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <h1>Site Build Report</h1>
+  <p>Generated on: 2026-04-22</p>
+
+  <p>
+    Download Markdown:
+    <a href="/site-build.md">site-build.md</a>
+  </p>
+
+  <h2>Build Command</h2>
+  <pre>npm run build</pre>
+
+  <h2>Build Result</h2>
+  <ul>
+    <li>Status: Success</li>
+    <li>Framework: Next.js 16.2.3 (Turbopack)</li>
+    <li>TypeScript check: Passed</li>
+    <li>Static generation: 10/10 pages generated</li>
+    <li>Environment detected: <code>.env.local</code></li>
+  </ul>
+
+  <h2>Design Update Applied</h2>
+  <ul>
+    <li>Integrated refreshed visual styling inspired by the new copied design components.</li>
+    <li>Updated active dashboard UI layers across all sections: sidebar/nav shell, portfolio header/search, KPI cards, holdings/pnl/tax/activity/nft/settings surfaces, and global background/theme tokens.</li>
+    <li>Excluded <code>DEST_PATH</code> from TypeScript build scope so copied reference files do not break production builds.</li>
+  </ul>
+
+  <h2>Build Output (Key Excerpt)</h2>
+  <pre>▲ Next.js 16.2.3 (Turbopack)
+- Environments: .env.local
+
+Creating an optimized production build ...
+✓ Compiled successfully in 3.7s
+Running TypeScript ...
+Finished TypeScript in 5.0s ...
+Collecting page data using 7 workers ...
+✓ Generating static pages using 7 workers (10/10) in 335ms
+Finalizing page optimization ...</pre>
+
+  <h2>Route Summary</h2>
+  <pre>Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/fx-rate
+├ ƒ /api/nft-portfolio
+├ ƒ /api/portfolio
+├ ƒ /api/portfolio/pnl
+├ ƒ /api/tax-report
+└ ƒ /api/wallet-activity</pre>
+
+  <h2>Current Design Screenshots</h2>
+
+  <h3>Desktop View</h3>
+  <img src="/screenshots/home-desktop.png" alt="Desktop current design screenshot" />
+
+  <h3>Mobile View</h3>
+  <img class="mobile" src="/screenshots/home-mobile.png" alt="Mobile current design screenshot" />
+</body>
+</html>

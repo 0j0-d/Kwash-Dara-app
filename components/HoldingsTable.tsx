@@ -34,8 +34,8 @@ export function HoldingsTable({
     rows.some((r) => r.sourceWallet) || (isLoading && includeWalletColumn);
 
   return (
-    <section className="rounded-xl border border-[#262e35] bg-[#151d24]">
-      <header className="flex items-center justify-between border-b border-[#262e35] px-5 py-3">
+    <section className="rounded-2xl border border-[#273248] bg-[#121c2d]">
+      <header className="flex items-center justify-between border-b border-[#273248] px-5 py-3">
         <h2 className="text-sm font-semibold text-white sm:text-base">Token Holdings</h2>
         {subtitle ? (
           <span className="text-xs text-[#8a9aaa]">{subtitle}</span>
@@ -55,7 +55,7 @@ export function HoldingsTable({
           <tbody>
             {isLoading
               ? Array.from({ length: 5 }).map((_, index) => (
-                  <tr key={`holding-skeleton-${index}`} className="border-t border-[#262e35]">
+                  <tr key={`holding-skeleton-${index}`} className="border-t border-[#273248]">
                     <td className="px-5 py-3.5">
                       <div className="h-4 w-32 rounded bg-gray-800 animate-pulse" />
                     </td>
@@ -78,7 +78,7 @@ export function HoldingsTable({
               : rows.map((token, index) => (
                   <tr
                     key={`${token.id}-${token.sourceWallet ?? "single"}-${index}`}
-                    className="border-t border-[#262e35] hover:bg-[#1a242d]"
+                    className="border-t border-[#273248] hover:bg-[#1a2840]"
                   >
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-2">
@@ -103,12 +103,12 @@ export function HoldingsTable({
                     <td className="px-5 py-3.5 text-white">{token.balance}</td>
                     <td
                       className={`px-5 py-3.5 font-medium ${
-                        token.change24h >= 0 ? "text-[#24e394]" : "text-[#f16e7f]"
+                        token.change24h >= 0 ? "text-[#38e6b0]" : "text-[#f16e7f]"
                       }`}
                     >
                       <span className="inline-flex items-center gap-1">
                         {token.change24h >= 0 ? (
-                          <ArrowUpRight className="h-3.5 w-3.5 text-[#24e394]" />
+                          <ArrowUpRight className="h-3.5 w-3.5 text-[#38e6b0]" />
                         ) : (
                           <ArrowDownRight className="h-3.5 w-3.5 text-[#f16e7f]" />
                         )}

@@ -301,6 +301,9 @@ function normalizeEvmAsset(raw: unknown, chain: SupportedChain): UnifiedNftAsset
   };
 }
 
+// Retained as a reference fallback for Solana NFT normalization; the live path
+// is fetchSolanaAssets() below.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function normalizeSolanaAsset(raw: unknown): UnifiedNftAsset | null {
   if (!raw || typeof raw !== "object") return null;
   const row = raw as Record<string, unknown>;
@@ -368,6 +371,7 @@ function normalizeSolanaAsset(raw: unknown): UnifiedNftAsset | null {
   };
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function extractSolFloorUsd(row: Record<string, unknown>, solUsd: number): number {
   const usdValues: number[] = [];
   collectNumericValuesByKeys(
@@ -402,6 +406,7 @@ function extractSolFloorUsd(row: Record<string, unknown>, solUsd: number): numbe
   return 0;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function extractSolLastSaleUsd(row: Record<string, unknown>, solUsd: number): number | null {
   const usdValues: number[] = [];
   collectNumericValuesByKeys(
@@ -427,6 +432,7 @@ function extractSolLastSaleUsd(row: Record<string, unknown>, solUsd: number): nu
   return null;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function fetchSolUsdPrice(): Promise<number> {
   const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd", {
     cache: "no-store",
@@ -505,6 +511,7 @@ async function fetchSolanaNftMetadata(
   return asObject(data);
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function enrichSolanaWithMagicEden(
   assets: UnifiedNftAsset[],
   mode: FetchMode
@@ -561,6 +568,7 @@ async function enrichSolanaWithMagicEden(
   });
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function enrichSolanaMetadata(
   assets: UnifiedNftAsset[],
   rows: Record<string, unknown>[],

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 
@@ -128,13 +128,13 @@ export function PnlTable({
 
   return (
     <section className="space-y-4">
-      <div className="rounded-xl border border-[#262e35] bg-[#151d24] p-3 sm:p-4">
+      <div className="rounded-xl border border-[#273248] bg-[#121c2d] p-3 sm:p-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             <select
               value={walletFilter}
               onChange={(e) => setWalletFilter(e.target.value)}
-              className="h-10 min-h-[44px] rounded-lg border border-[#262e35] bg-[#0f171e] px-3 text-xs text-[#c9d4df] sm:text-sm"
+              className="h-10 min-h-[44px] rounded-lg border border-[#273248] bg-[#0f1728] px-3 text-xs text-[#c9d4df] sm:text-sm"
             >
               {wallets.map((wallet) => (
                 <option key={wallet} value={wallet}>
@@ -145,7 +145,7 @@ export function PnlTable({
             <select
               value={chainFilter}
               onChange={(e) => setChainFilter(e.target.value)}
-              className="h-10 min-h-[44px] rounded-lg border border-[#262e35] bg-[#0f171e] px-3 text-xs text-[#c9d4df] sm:text-sm"
+              className="h-10 min-h-[44px] rounded-lg border border-[#273248] bg-[#0f1728] px-3 text-xs text-[#c9d4df] sm:text-sm"
             >
               {chains.map((chain) => (
                 <option key={chain} value={chain}>
@@ -162,8 +162,8 @@ export function PnlTable({
                 onClick={() => onRangeChange(r)}
                 className={`h-11 min-h-[44px] rounded-lg border px-3 text-xs sm:text-sm ${
                   range === r
-                    ? "border-[#24e394] bg-[#113528] text-[#24e394]"
-                    : "border-[#262e35] bg-[#0f171e] text-[#9aabba]"
+                    ? "border-[#38e6b0] bg-[#1c3558] text-[#38e6b0]"
+                    : "border-[#273248] bg-[#0f1728] text-[#9aabba]"
                 }`}
               >
                 {r}
@@ -179,11 +179,11 @@ export function PnlTable({
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-[#262e35] bg-gradient-to-b from-[#18242f] to-[#151d24] p-4">
+        <div className="rounded-xl border border-[#273248] bg-gradient-to-b from-[#1a2640] to-[#121c2d] p-4">
           <p className="text-xs text-[#8a9aaa]">{view === "realized" ? "Realized PnL" : `${range} Projected PnL`}</p>
           <p
             className={`mt-1 text-2xl font-semibold ${
-              activeSummary && activeSummary.totalPnlUsd >= 0 ? "text-[#24e394]" : "text-[#f16e7f]"
+              activeSummary && activeSummary.totalPnlUsd >= 0 ? "text-[#38e6b0]" : "text-[#f16e7f]"
             }`}
           >
             {activeSummary ? usd(activeSummary.totalPnlUsd, currency) : "—"}
@@ -192,7 +192,7 @@ export function PnlTable({
             {activeSummary ? `${activeSummary.totalPnlPercent.toFixed(2)}%` : "—"}
           </p>
         </div>
-        <div className="rounded-xl border border-[#262e35] bg-gradient-to-b from-[#18242f] to-[#151d24] p-4">
+        <div className="rounded-xl border border-[#273248] bg-gradient-to-b from-[#1a2640] to-[#121c2d] p-4">
           <p className="text-xs text-[#8a9aaa]">Avg ROI per Trade</p>
           <p className="mt-1 text-2xl font-semibold text-white">
             {activeSummary ? `${activeSummary.avgRoi.toFixed(2)}%` : "—"}
@@ -201,14 +201,14 @@ export function PnlTable({
             {activeSummary ? `${activeSummary.tokenCount} tracked tokens` : "—"}
           </p>
         </div>
-        <div className="rounded-xl border border-[#262e35] bg-gradient-to-b from-[#18242f] to-[#151d24] p-4">
+        <div className="rounded-xl border border-[#273248] bg-gradient-to-b from-[#1a2640] to-[#121c2d] p-4">
           <p className="text-xs text-[#8a9aaa]">Win Rate</p>
           <p className="mt-1 text-2xl font-semibold text-white">
             {activeSummary ? `${activeSummary.winRate.toFixed(2)}%` : "—"}
           </p>
           <p className="text-xs text-[#8a9aaa]">Tokens closed in profit</p>
         </div>
-        <div className="rounded-xl border border-[#262e35] bg-gradient-to-b from-[#18242f] to-[#151d24] p-4">
+        <div className="rounded-xl border border-[#273248] bg-gradient-to-b from-[#1a2640] to-[#121c2d] p-4">
           <p className="text-xs text-[#8a9aaa]">Invested / Current</p>
           <p className="mt-1 text-2xl font-semibold text-white">
             {activeSummary ? usd(activeSummary.totalCurrentUsd, currency) : "—"}
@@ -219,15 +219,15 @@ export function PnlTable({
         </div>
       </div>
 
-      <section className="rounded-xl border border-[#262e35] bg-[#151d24]">
-        <header className="flex flex-col gap-3 border-b border-[#262e35] px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <section className="rounded-xl border border-[#273248] bg-[#121c2d]">
+        <header className="flex flex-col gap-3 border-b border-[#273248] px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="text-sm font-semibold text-white sm:text-base">Trade Performance</h2>
-          <div className="inline-flex rounded-lg border border-[#262e35] bg-[#0f171e] p-0.5">
+          <div className="inline-flex rounded-lg border border-[#273248] bg-[#0f1728] p-0.5">
             <button
               type="button"
               onClick={() => setView("realized")}
               className={`h-8 rounded-md px-3 text-xs sm:text-sm ${
-                view === "realized" ? "bg-[#113528] text-[#24e394]" : "text-[#9aabba]"
+                view === "realized" ? "bg-[#1c3558] text-[#38e6b0]" : "text-[#9aabba]"
               }`}
             >
               Realized
@@ -236,7 +236,7 @@ export function PnlTable({
               type="button"
               onClick={() => setView("unrealized")}
               className={`h-8 rounded-md px-3 text-xs sm:text-sm ${
-                view === "unrealized" ? "bg-[#113528] text-[#24e394]" : "text-[#9aabba]"
+                view === "unrealized" ? "bg-[#1c3558] text-[#38e6b0]" : "text-[#9aabba]"
               }`}
             >
               Unrealized
@@ -244,7 +244,7 @@ export function PnlTable({
           </div>
         </header>
         {view === "unrealized" && (
-          <p className="border-b border-[#262e35] px-5 py-2 text-xs text-[#8a9aaa]">
+          <p className="border-b border-[#273248] px-5 py-2 text-xs text-[#8a9aaa]">
             Unrealized view uses current holdings valued against first-buy basis where available.
           </p>
         )}
@@ -263,7 +263,7 @@ export function PnlTable({
             <tbody>
               {isLoading
                 ? Array.from({ length: 6 }).map((_, i) => (
-                    <tr key={`pnl-skeleton-${i}`} className="border-t border-[#262e35]">
+                    <tr key={`pnl-skeleton-${i}`} className="border-t border-[#273248]">
                       <td className="px-5 py-3.5"><div className="h-4 w-24 animate-pulse rounded bg-gray-800" /></td>
                       <td className="px-5 py-3.5"><div className="h-4 w-24 animate-pulse rounded bg-gray-800" /></td>
                       <td className="px-5 py-3.5"><div className="h-4 w-20 animate-pulse rounded bg-gray-800" /></td>
@@ -273,21 +273,21 @@ export function PnlTable({
                     </tr>
                   ))
                 : displayedRows.map((row) => (
-                    <tr key={row.id} className="border-t border-[#262e35] hover:bg-[#1a242d]">
+                    <tr key={row.id} className="border-t border-[#273248] hover:bg-[#1a2840]">
                       <td className="px-5 py-3.5">
                         <p className="font-medium text-white">{row.token}</p>
                         <p className="text-xs text-[#8a9aaa]">{row.tokenName} • {row.chain} • {row.wallet}</p>
                       </td>
                       <td
                         className={`px-5 py-3.5 font-medium ${
-                          row.displayPnlUsd >= 0 ? "text-[#24e394]" : "text-[#f16e7f]"
+                          row.displayPnlUsd >= 0 ? "text-[#38e6b0]" : "text-[#f16e7f]"
                         }`}
                       >
                         {usd(row.displayPnlUsd, currency)}
                       </td>
                       <td
                         className={
-                          row.displayPnlPercent >= 0 ? "px-5 py-3.5 text-[#24e394]" : "px-5 py-3.5 text-[#f16e7f]"
+                          row.displayPnlPercent >= 0 ? "px-5 py-3.5 text-[#38e6b0]" : "px-5 py-3.5 text-[#f16e7f]"
                         }
                       >
                         {row.displayPnlPercent.toFixed(2)}%
@@ -311,4 +311,5 @@ export function PnlTable({
 }
 
 export type { PnlRow, PnlSummary };
+
 

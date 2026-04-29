@@ -6,9 +6,15 @@ import {
   parsePnlRangeParam,
   type PnlRangeQuery,
 } from "@/lib/pnlRange";
-import type { CostBasisMethod } from "@/lib/settingsStorage";
 import { getUsdToCurrencyRate } from "@/lib/fxRate";
 import { getAggregatedPortfolio, getSingleWalletPortfolio, type TokenHolding } from "@/services/portfolioService";
+
+/**
+ * Sort order used internally to pick the "first buy" transfer when computing
+ * trade-performance ROI. Not user-facing — this endpoint always uses FIFO.
+ * (Kept as a type so the helper signatures stay self-documenting.)
+ */
+type FirstBuyOrder = "FIFO" | "LIFO" | "HIFO";
 
 type EvmTransferRow = {
   block_number?: string;
@@ -135,11 +141,11 @@ function isInboundTransfer(row: EvmTransferRow, walletAddress: string): boolean 
   );
 }
 
-async function resolveCostBasis(
+async function resolveFirstBuy(
   token: TokenHolding,
   walletAddress: string,
   apiKey: string,
-  method: CostBasisMethod
+  method: FirstBuyOrder
 ): Promise<{
   firstBuyAt: string | null;
   firstBuyPriceUsd: number | null;
@@ -218,12 +224,9 @@ function getApiKey(): string {
 async function buildLifetimeRow(
   token: TokenHolding,
   portfolioWallet: string,
-  apiKey: string,
-  options: { costBasisMethod: CostBasisMethod; walletBasedCostTracking: boolean }
+  apiKey: string
 ): Promise<Omit<PnlRow, "valueAtPeriodStartUsd" | "range">> {
-  const walletAddress = options.walletBasedCostTracking
-    ? token.sourceWalletAddress || portfolioWallet
-    : token.sourceWalletAddress || portfolioWallet;
+  const walletAddress = token.sourceWalletAddress || portfolioWallet;
   const quantity = parseTokenQuantity(token);
   const currentPriceUsd = token.unitPriceUsd ?? (quantity > 0 ? token.usdValue / quantity : 0);
   const currentValueUsd = token.usdValue;
@@ -233,7 +236,7 @@ async function buildLifetimeRow(
   let firstBuyQuantity: number | null = null;
 
   if (apiKey && isEvmPnlEligible(token, walletAddress)) {
-    const first = await resolveCostBasis(token, walletAddress, apiKey, options.costBasisMethod);
+    const first = await resolveFirstBuy(token, walletAddress, apiKey, "FIFO");
     firstBuyAt = first.firstBuyAt;
     firstBuyPriceUsd = first.firstBuyPriceUsd;
     firstBuyQuantity = first.firstBuyQuantity;
@@ -323,10 +326,6 @@ export async function GET(request: Request) {
   const name = searchParams.get("name")?.trim() || undefined;
   const range = parsePnlRangeParam(searchParams.get("range"));
   const currency = (searchParams.get("currency") || "USD").trim().toUpperCase();
-  const methodRaw = (searchParams.get("costBasisMethod") || "FIFO").toUpperCase();
-  const costBasisMethod: CostBasisMethod =
-    methodRaw === "LIFO" || methodRaw === "HIFO" ? methodRaw : "FIFO";
-  const walletBasedCostTracking = searchParams.get("walletBasedCostTracking") !== "0";
   const days = daysForPnlRange(range);
   const apiKey = getApiKey();
 
@@ -345,10 +344,7 @@ export async function GET(request: Request) {
 
   const baseRows = await Promise.all(
     portfolio.tokenHoldings.map((token) =>
-      buildLifetimeRow(token, portfolio.walletAddress, apiKey, {
-        costBasisMethod,
-        walletBasedCostTracking,
-      })
+      buildLifetimeRow(token, portfolio.walletAddress, apiKey)
     )
   );
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 import {
   defaultStoredPortfolio,
@@ -8,70 +9,31 @@ import {
   type StoredPortfolio,
   saveStoredPortfolio,
 } from "@/lib/portfolioStorage";
-import type { WalletPortfolio } from "@/services/portfolioService";
+import { usePortfolioQuery } from "@/hooks/usePortfolioQuery";
 
 export function usePortfolio() {
+  const queryClient = useQueryClient();
   const [stored, setStored] = useState<StoredPortfolio | null>(null);
   const [walletFilter, setWalletFilter] = useState<"all" | string>("all");
-  const [portfolioData, setPortfolioData] = useState<WalletPortfolio | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setStored(loadStoredPortfolio());
+    const next = loadStoredPortfolio();
+    queueMicrotask(() => {
+      setStored(next);
+    });
   }, []);
 
   useEffect(() => {
     if (!stored) return;
     if (walletFilter === "all") return;
     if (!stored.wallets.some((w) => w.toLowerCase() === walletFilter.toLowerCase())) {
-      setWalletFilter("all");
+      queueMicrotask(() => {
+        setWalletFilter("all");
+      });
     }
   }, [stored, walletFilter]);
 
-  const fetchPortfolio = useCallback(async () => {
-    if (!stored) return;
-
-    setIsLoading(true);
-    setError(null);
-
-    try {
-      if (walletFilter !== "all") {
-        const res = await fetch(
-          `/api/portfolio?address=${encodeURIComponent(walletFilter)}`,
-          { cache: "no-store" }
-        );
-        if (!res.ok) {
-          throw new Error(`Portfolio request failed (${res.status}).`);
-        }
-        const data = (await res.json()) as WalletPortfolio;
-        setPortfolioData(data);
-        setError(data.loadError ?? null);
-        return;
-      }
-
-      const params = new URLSearchParams();
-      params.set("addresses", stored.wallets.join(","));
-      params.set("name", stored.name);
-      const res = await fetch(`/api/portfolio?${params.toString()}`, { cache: "no-store" });
-      if (!res.ok) {
-        throw new Error(`Portfolio request failed (${res.status}).`);
-      }
-      const data = (await res.json()) as WalletPortfolio;
-      setPortfolioData(data);
-      setError(data.loadError ?? null);
-    } catch (e) {
-      setPortfolioData(null);
-      setError(e instanceof Error ? e.message : "Unable to fetch portfolio.");
-    } finally {
-      setIsLoading(false);
-    }
-  }, [stored, walletFilter]);
-
-  useEffect(() => {
-    if (!stored) return;
-    void fetchPortfolio();
-  }, [stored, fetchPortfolio]);
+  const portfolioQuery = usePortfolioQuery({ stored, walletFilter });
 
   const updateStored = useCallback((next: StoredPortfolio) => {
     saveStoredPortfolio(next);
@@ -79,18 +41,24 @@ export function usePortfolio() {
     setWalletFilter("all");
   }, []);
 
+  const refreshPortfolio = useCallback(async () => {
+    await queryClient.invalidateQueries({ queryKey: ["portfolio"] });
+  }, [queryClient]);
+
   const ready = stored !== null;
 
   return {
     /** `false` only before `localStorage` is read on the client. */
     ready,
     stored: stored ?? defaultStoredPortfolio(),
-    portfolioData,
-    isLoading: !ready || isLoading,
-    error,
+    portfolioData: portfolioQuery.data ?? null,
+    isLoading: !ready || portfolioQuery.isLoading || portfolioQuery.isFetching,
+    error: (portfolioQuery.data?.loadError ?? null) || (portfolioQuery.error instanceof Error ? portfolioQuery.error.message : null),
     walletFilter,
     setWalletFilter,
-    refreshPortfolio: fetchPortfolio,
+    refreshPortfolio,
     updateStored,
+    portfolioQueryKey: portfolioQuery.queryKey,
+    portfolioWallets: portfolioQuery.wallets,
   };
 }

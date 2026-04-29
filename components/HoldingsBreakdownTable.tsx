@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
@@ -80,13 +80,13 @@ export function HoldingsBreakdownTable({
 
   return (
     <section className="space-y-4">
-      <div className="rounded-xl border border-[#262e35] bg-[#151d24] p-3 sm:p-4">
+      <div className="rounded-xl border border-[#273248] bg-[#121c2d] p-3 sm:p-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             <select
               value={walletFilter}
               onChange={(e) => setWalletFilter(e.target.value)}
-              className="h-11 min-h-[44px] rounded-lg border border-[#262e35] bg-[#0f171e] px-3 text-xs text-[#c9d4df] sm:text-sm"
+              className="h-11 min-h-[44px] rounded-lg border border-[#273248] bg-[#0f1728] px-3 text-xs text-[#c9d4df] sm:text-sm"
             >
               {wallets.map((wallet) => (
                 <option key={wallet} value={wallet}>
@@ -97,7 +97,7 @@ export function HoldingsBreakdownTable({
             <select
               value={chainFilter}
               onChange={(e) => setChainFilter(e.target.value)}
-              className="h-11 min-h-[44px] rounded-lg border border-[#262e35] bg-[#0f171e] px-3 text-xs text-[#c9d4df] sm:text-sm"
+              className="h-11 min-h-[44px] rounded-lg border border-[#273248] bg-[#0f1728] px-3 text-xs text-[#c9d4df] sm:text-sm"
             >
               {chains.map((chain) => (
                 <option key={chain} value={chain}>
@@ -114,8 +114,8 @@ export function HoldingsBreakdownTable({
                 onClick={() => setRange(r)}
                 className={`h-11 min-h-[44px] rounded-lg border px-3 text-xs sm:text-sm ${
                   range === r
-                    ? "border-[#24e394] bg-[#113528] text-[#24e394]"
-                    : "border-[#262e35] bg-[#0f171e] text-[#9aabba]"
+                    ? "border-[#38e6b0] bg-[#1c3558] text-[#38e6b0]"
+                    : "border-[#273248] bg-[#0f1728] text-[#9aabba]"
                 }`}
               >
                 {r}
@@ -130,41 +130,41 @@ export function HoldingsBreakdownTable({
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-[#262e35] bg-gradient-to-b from-[#18242f] to-[#151d24] p-4">
+        <div className="rounded-xl border border-[#273248] bg-gradient-to-b from-[#1a2640] to-[#121c2d] p-4">
           <p className="text-xs text-[#8a9aaa]">Visible Holdings</p>
           <p className="mt-1 text-2xl font-semibold text-white">{visibleCount}</p>
           <p className="text-xs text-[#8a9aaa]">tokens displayed</p>
         </div>
-        <div className="rounded-xl border border-[#262e35] bg-gradient-to-b from-[#18242f] to-[#151d24] p-4">
+        <div className="rounded-xl border border-[#273248] bg-gradient-to-b from-[#1a2640] to-[#121c2d] p-4">
           <p className="text-xs text-[#8a9aaa]">Visible Value</p>
           <p className="mt-1 text-2xl font-semibold text-white">{usd(total, currency)}</p>
           <p className="text-xs text-[#8a9aaa]">allocation total</p>
         </div>
-        <div className="rounded-xl border border-[#262e35] bg-gradient-to-b from-[#18242f] to-[#151d24] p-4">
+        <div className="rounded-xl border border-[#273248] bg-gradient-to-b from-[#1a2640] to-[#121c2d] p-4">
           <p className="text-xs text-[#8a9aaa]">Avg {range} Move</p>
-          <p className={`mt-1 text-2xl font-semibold ${avgRangeMove >= 0 ? "text-[#24e394]" : "text-[#f16e7f]"}`}>
+          <p className={`mt-1 text-2xl font-semibold ${avgRangeMove >= 0 ? "text-[#38e6b0]" : "text-[#f16e7f]"}`}>
             {avgRangeMove >= 0 ? "+" : ""}
             {avgRangeMove.toFixed(2)}%
           </p>
           <p className="text-xs text-[#8a9aaa]">projected from 24h trend</p>
         </div>
-        <div className="rounded-xl border border-[#262e35] bg-gradient-to-b from-[#18242f] to-[#151d24] p-4">
+        <div className="rounded-xl border border-[#273248] bg-gradient-to-b from-[#1a2640] to-[#121c2d] p-4">
           <p className="text-xs text-[#8a9aaa]">{range} PnL Projection</p>
-          <p className={`mt-1 text-2xl font-semibold ${projectedPnlUsd >= 0 ? "text-[#24e394]" : "text-[#f16e7f]"}`}>
+          <p className={`mt-1 text-2xl font-semibold ${projectedPnlUsd >= 0 ? "text-[#38e6b0]" : "text-[#f16e7f]"}`}>
             {projectedPnlUsd >= 0 ? "+" : ""}
             {usd(Math.abs(projectedPnlUsd), currency)}
           </p>
           <p className="text-xs text-[#8a9aaa]">value-weighted estimate</p>
         </div>
-        <div className="rounded-xl border border-[#262e35] bg-gradient-to-b from-[#18242f] to-[#151d24] p-4">
+        <div className="rounded-xl border border-[#273248] bg-gradient-to-b from-[#1a2640] to-[#121c2d] p-4">
           <p className="text-xs text-[#8a9aaa]">Largest Position</p>
           <p className="mt-1 text-2xl font-semibold text-white">{largest?.symbol ?? "—"}</p>
           <p className="text-xs text-[#8a9aaa]">{largest ? usd(largest.usdValue * fxRate, currency) : "—"}</p>
         </div>
       </div>
 
-      <section className="rounded-xl border border-[#262e35] bg-[#151d24]">
-        <header className="border-b border-[#262e35] px-5 py-3">
+      <section className="rounded-xl border border-[#273248] bg-[#121c2d]">
+        <header className="border-b border-[#273248] px-5 py-3">
           <h2 className="text-sm font-semibold text-white sm:text-base">Holdings Breakdown</h2>
         </header>
         <div className="overflow-x-auto">
@@ -182,7 +182,7 @@ export function HoldingsBreakdownTable({
             <tbody>
               {isLoading
                 ? Array.from({ length: 6 }).map((_, i) => (
-                    <tr key={`holding-breakdown-skeleton-${i}`} className="border-t border-[#262e35]">
+                    <tr key={`holding-breakdown-skeleton-${i}`} className="border-t border-[#273248]">
                       <td className="px-5 py-3.5">
                         <div className="h-4 w-32 animate-pulse rounded bg-gray-800" />
                       </td>
@@ -214,7 +214,7 @@ export function HoldingsBreakdownTable({
                     return (
                       <tr
                         key={`${token.id}-${token.sourceWallet ?? "single"}-${index}`}
-                        className="border-t border-[#262e35] hover:bg-[#1a242d]"
+                        className="border-t border-[#273248] hover:bg-[#1a2840]"
                       >
                         <td className="px-5 py-3.5">
                           <div className="flex items-center gap-2">
@@ -241,7 +241,7 @@ export function HoldingsBreakdownTable({
                             <span>{percent.toFixed(2)}%</span>
                             <div className="h-1.5 w-20 overflow-hidden rounded bg-[#23303d]">
                               <div
-                                className="h-full rounded bg-[#24e394]"
+                                className="h-full rounded bg-[#38e6b0]"
                                 style={{ width: `${Math.max(2, Math.min(percent, 100))}%` }}
                               />
                             </div>
@@ -252,8 +252,8 @@ export function HoldingsBreakdownTable({
                         </td>
                         <td className="px-5 py-3.5 text-white">
                           {usd(price, currency)}{" "}
-                          <span className={rangeMove >= 0 ? "text-[#24e394]" : "text-[#f16e7f]"}>
-                            {rangeMove >= 0 ? "▲" : "▼"} {Math.abs(rangeMove).toFixed(2)}%
+                          <span className={rangeMove >= 0 ? "text-[#38e6b0]" : "text-[#f16e7f]"}>
+                            {rangeMove >= 0 ? "â–²" : "â–¼"} {Math.abs(rangeMove).toFixed(2)}%
                           </span>
                         </td>
                         <td className="px-5 py-3.5 text-right font-medium text-white">{usd(tokenValue, currency)}</td>
@@ -267,4 +267,5 @@ export function HoldingsBreakdownTable({
     </section>
   );
 }
+
 

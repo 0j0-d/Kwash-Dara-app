@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ExternalLink, Loader2, Radio } from "lucide-react";
@@ -36,7 +36,6 @@ function fmtTime(iso: string | null): string {
 
 function explorerTx(chain: string, hash: string): string {
   const c = chain.toLowerCase();
-  const h = encodeURIComponent(hash);
   if (c === "eth" || c === "0x1") return `https://etherscan.io/tx/${hash}`;
   if (c === "base" || c === "0x2105") return `https://basescan.org/tx/${hash}`;
   if (c === "arbitrum" || c === "0xa4b1") return `https://arbiscan.io/tx/${hash}`;
@@ -94,7 +93,7 @@ export function ActivityDashboard({ addresses, portfolioName, walletFilter }: Ac
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-col gap-3 rounded-xl border border-[#262e35] bg-[#151d24] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-[#273248] bg-[#121c2d] p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-xs uppercase tracking-[0.16em] text-[#8fa0b2]">Moralis · EVM</p>
           <h2 className="mt-1 text-lg font-semibold text-white sm:text-xl">Chain activity</h2>
@@ -108,7 +107,7 @@ export function ActivityDashboard({ addresses, portfolioName, walletFilter }: Ac
             id="activity-chain"
             value={chainFilter}
             onChange={(e) => setChainFilter(e.target.value)}
-            className="h-11 min-h-[44px] min-w-[160px] rounded-lg border border-[#262e35] bg-[#0f171e] px-3 text-sm text-[#c9d4df]"
+            className="h-11 min-h-[44px] min-w-[160px] rounded-lg border border-[#273248] bg-[#0f1728] px-3 text-sm text-[#c9d4df]"
           >
             {CHAIN_FILTERS.map((c) => (
               <option key={c.value} value={c.value}>
@@ -119,7 +118,7 @@ export function ActivityDashboard({ addresses, portfolioName, walletFilter }: Ac
           <button
             type="button"
             onClick={() => void fetchActivity()}
-            className="inline-flex h-11 min-h-[44px] items-center gap-2 rounded-lg border border-[#262e35] bg-[#0f171e] px-4 text-sm text-[#24e394] hover:bg-[#1a242d]"
+            className="inline-flex h-11 min-h-[44px] items-center gap-2 rounded-lg border border-[#273248] bg-[#0f1728] px-4 text-sm text-[#38e6b0] hover:bg-[#1a2840]"
           >
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Radio className="h-4 w-4" />}
             Refresh
@@ -133,10 +132,10 @@ export function ActivityDashboard({ addresses, portfolioName, walletFilter }: Ac
         </div>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-[#262e35] bg-[#151d24]">
+      <div className="overflow-hidden rounded-xl border border-[#273248] bg-[#121c2d]">
         <div className="overflow-x-auto">
           <table className="min-w-full text-left text-xs sm:text-sm">
-            <thead className="border-b border-[#262e35] text-[#8fa0b2]">
+            <thead className="border-b border-[#273248] text-[#8fa0b2]">
               <tr>
                 <th className="px-4 py-3 font-medium sm:px-5">Time</th>
                 <th className="px-4 py-3 font-medium sm:px-5">Chain</th>
@@ -150,7 +149,7 @@ export function ActivityDashboard({ addresses, portfolioName, walletFilter }: Ac
               {loading && items.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="px-5 py-12 text-center text-[#8a9aaa]">
-                    <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#24e394]" />
+                    <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#38e6b0]" />
                     <p className="mt-2">Loading Moralis activity…</p>
                   </td>
                 </tr>
@@ -162,14 +161,14 @@ export function ActivityDashboard({ addresses, portfolioName, walletFilter }: Ac
                 </tr>
               ) : (
                 items.map((row) => (
-                  <tr key={row.id} className="border-t border-[#262e35] hover:bg-[#1a242d]">
+                  <tr key={row.id} className="border-t border-[#273248] hover:bg-[#1a2840]">
                     <td className="whitespace-nowrap px-4 py-3 text-white sm:px-5">{fmtTime(row.blockTime)}</td>
                     <td className="px-4 py-3 text-[#c9d4df] sm:px-5">{row.chainLabel}</td>
                     <td className="px-4 py-3 sm:px-5">
                       <span
                         className={`rounded-md px-2 py-0.5 text-[10px] font-medium uppercase sm:text-xs ${
                           row.kind === "native"
-                            ? "bg-[#1e3a2f] text-[#24e394]"
+                            ? "bg-[#1e3a2f] text-[#38e6b0]"
                             : "bg-[#2a2438] text-[#a78bfa]"
                         }`}
                       >
@@ -185,7 +184,7 @@ export function ActivityDashboard({ addresses, portfolioName, walletFilter }: Ac
                         href={explorerTx(row.chain, row.txHash)}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1 text-[#24e394] hover:underline"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1 text-[#38e6b0] hover:underline"
                       >
                         View
                         <ExternalLink className="h-3.5 w-3.5" />
@@ -206,3 +205,4 @@ export function ActivityDashboard({ addresses, portfolioName, walletFilter }: Ac
     </section>
   );
 }
+

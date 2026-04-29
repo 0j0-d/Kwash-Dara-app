@@ -1,0 +1,182 @@
+Unified Multi-Chain Crypto Portfolio Dashboard - Site Context
+Generated: 2026-04-22
+
+1) What this site is
+- A client-rendered dashboard for tracking crypto portfolios across EVM, Solana, Bitcoin, and Sui wallets.
+- Built with Next.js App Router and Tailwind-styled React components.
+- Core goal: aggregate wallet balances, portfolio KPIs, NFT estimates, activity feeds, and tax/PnL summaries in one interface.
+
+2) High-level architecture
+- Frontend:
+  - Main page shell and section switching in app/page.tsx.
+  - Sidebar-driven sections: Home, Portfolio, NFT, Chain Activity, Settings.
+  - Local state controls active section, active portfolio tab, selected wallet scope, and feature-level loading.
+- Backend (Next.js route handlers):
+  - app/api/portfolio/route.ts
+  - app/api/portfolio/pnl/route.ts
+  - app/api/nft-portfolio/route.ts
+  - app/api/wallet-activity/route.ts
+  - app/api/tax-report/route.ts
+  - app/api/fx-rate/route.ts
+- Service layer:
+  - services/portfolioService.ts (multi-chain token aggregation + valuation)
+  - services/nftService.ts (client NFT fetch orchestrator + cache)
+  - services/magicEdenService.ts (Solana NFT marketplace enrichment used by nft route)
+- Persistence:
+  - Portfolio wallets and name in localStorage (lib/portfolioStorage.ts).
+  - App settings/tax rules in localStorage (lib/settingsStorage.ts).
+
+3) Main UI sections and behavior
+
+3.1 Home
+- Displays:
+  - KPI cards (total value, net worth, NFTs, 24h change)
+  - Token holdings table
+- Uses selected wallet scope:
+  - "All wallets (aggregated)" or single-wallet filter.
+- Loading behavior:
+  - Shows skeleton cards/tables until portfolio fetch completes.
+
+3.2 Portfolio
+- Sub-tabs:
+  - Overview
+  - Holdings
+  - PnL
+- Overview mirrors Home with KPI + holdings.
+- Holdings tab provides breakdown table details.
+- PnL tab has two sub-views:
+  - Tax & PnL view (TaxDashboard)
+  - Trade performance view (PnlTable backed by /api/portfolio/pnl)
+
+3.3 NFT
+- Displays unified NFT grid with floor/last sale estimates.
+- NFT loading runs in "full" mode in this section (richer enrichment).
+
+3.4 Chain Activity
+- Uses Moralis EVM transaction and ERC-20 transfer endpoints.
+- Supports chain filter: all, Ethereum, Base, Arbitrum, Polygon, Optimism.
+- Non-EVM addresses are intentionally skipped for this section.
+
+3.5 Settings
+- Multi-panel settings:
+  - Portfolio
+  - Cost basis
+  - Tax info
+  - Preferences
+  - Rules (placeholder for future rules engine)
+- Controls include valuation/base currency, country defaults, cost basis method (FIFO/LIFO/HIFO), and tax toggles.
+- Save persists settings to localStorage and updates active app behavior.
+
+4) Data flow (end-to-end)
+
+4.1 Startup + portfolio bootstrapping
+- usePortfolio hook:
+  - Reads stored portfolio from localStorage.
+  - Sets ready=true once storage is loaded.
+  - Calls /api/portfolio for either single or aggregated wallets.
+- app/page.tsx:
+  - Computes display totals and merged KPI values.
+  - Applies fiat conversion via /api/fx-rate when valuation currency != USD.
+  - Triggers optional NFT preload in light mode for header/KPI blending.
+
+4.2 Wallet classification and aggregation
+- classifyWalletAddress in portfolioService.ts classifies address as:
+  - evm, solana, bitcoin, sui, or other.
+- getAggregatedPortfolio:
+  - Splits addresses by chain family.
+  - Fetches each supported chain in parallel.
+  - Merges holdings and totals into one portfolio response.
+  - Marks unsupported/deferred addresses.
+
+4.3 Tokens and valuations
+- EVM:
+  - Pulls wallet tokens from Moralis across supported EVM chains.
+  - Pulls batch token prices and 24h deltas.
+  - Applies anti-spam and dust filtering logic.
+- Solana:
+  - Uses Moralis Solana portfolio + token price endpoints.
+  - Adds SOL native balance when priced.
+- Bitcoin:
+  - Uses blockchain.info balance.
+  - Uses CoinGecko and fallback Binance BTC price.
+  - Adds BRC-20 balances/prices from Unisat.
+- Sui:
+  - Uses Sui RPC balance/metadata calls.
+  - Uses Dexpaprika for token price snapshots.
+
+4.4 NFT aggregation
+- /api/nft-portfolio:
+  - EVM chains (eth/polygon/arbitrum/base) + Solana supported.
+  - Uses cache + in-flight dedupe.
+  - Solana path enriches with Magic Eden collection stats/listings and metadata fallbacks.
+  - Full mode includes deeper enrichment and staked/fallback signals where possible.
+- Client nftService:
+  - Calls nft route per relevant chain.
+  - Uses light/full fetch modes and short TTL client cache.
+
+4.5 PnL and tax calculations
+- /api/portfolio/pnl:
+  - Builds lifetime basis rows using cost-basis method settings.
+  - Computes range-based PnL for configurable windows.
+  - Attempts historical-price/block mapping for EVM assets; falls back to estimate when needed.
+  - Converts results from USD to chosen currency via fx-rate utility.
+- /api/tax-report:
+  - Uses Moralis profitability + history as MVP tax source.
+  - Applies country profile and user rule toggles.
+  - Returns gains/losses/net and estimated tax liability.
+
+5) API route summary
+- GET /api/portfolio
+  - Query: address OR addresses,name
+  - Returns aggregated WalletPortfolio payload used throughout dashboard.
+- GET /api/portfolio/pnl
+  - Query supports range, currency, cost-basis/tax-related settings.
+  - Returns summary + rows + loadError.
+- GET /api/nft-portfolio
+  - Query: address, chain, mode(light|full)
+  - Returns normalized NFT assets.
+- GET /api/wallet-activity
+  - Query: addresses/address, chain filter
+  - Returns merged native + ERC20 activity rows (EVM only).
+- GET /api/tax-report
+  - Query: addresses/address + tax settings
+  - Returns tax-year gains/losses estimate + events.
+- GET /api/fx-rate
+  - Query: target currency
+  - Returns USD->target rate used for display conversion.
+
+6) Storage and config
+- Portfolio storage key:
+  - umcp-portfolio-v1
+- Settings storage key:
+  - portfolio.app.settings.v1
+- Environment keys used server-side:
+  - MORALIS_API_KEY / MORALIS_KEY
+  - NEXT_PUBLIC_MORALIS_API_KEY / NEXT_PUBLIC_MORALIS_KEY (fallbacks)
+
+7) UX and rendering notes
+- The page is client-first; initial render can show loading skeletons until hydration + API calls resolve.
+- Long-running external API calls (NFT/portfolio/tax) can temporarily show partial UI states.
+- Mobile currently keeps a fixed sidebar pattern that can visually overlay content depending on viewport.
+- Current screenshot behavior:
+  - Captures must wait for hydration and data load to avoid skeleton-only images.
+
+8) Current constraints and known limitations
+- Heavy dependence on third-party APIs (Moralis, Magic Eden, CoinGecko, Unisat, Sui RPC, Dexpaprika).
+- Rate limits and missing metadata can produce partial valuations, load warnings, or fallback estimates.
+- Chain activity endpoint is EVM-only by design.
+- Tax report endpoint is MVP-level and explicitly not tax advice.
+- Rules engine panel exists as "coming next" UI placeholder.
+
+9) Practical "how to read this app quickly"
+- Start at app/page.tsx for section orchestration and loading logic.
+- Then read:
+  - hooks/usePortfolio.ts
+  - services/portfolioService.ts
+  - app/api/nft-portfolio/route.ts
+  - app/api/portfolio/pnl/route.ts
+  - app/api/tax-report/route.ts
+- UI feature components map 1:1 to sections:
+  - HoldingsTable, NftPortfolioGrid, ActivityDashboard, TaxDashboard, SettingsDashboard, PnlTable.
+
+End of context file.

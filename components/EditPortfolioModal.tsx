@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useReducer } from "react";
 import { X } from "lucide-react";
@@ -126,15 +126,15 @@ export function EditPortfolioModal({ open, onClose, initial, onSave }: EditPortf
       aria-modal="true"
       aria-labelledby="edit-portfolio-title"
     >
-      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#262e35] bg-[#151d24] shadow-xl">
-        <div className="flex items-center justify-between border-b border-[#262e35] px-5 py-4">
+      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#273248] bg-[#121c2d] shadow-xl">
+        <div className="flex items-center justify-between border-b border-[#273248] px-5 py-4">
           <h2 id="edit-portfolio-title" className="text-lg font-semibold text-white">
             Edit your portfolio
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#9aabba] hover:bg-[#1a242d] hover:text-white"
+            className="flex h-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#9aabba] hover:bg-[#1a2840] hover:text-white"
             aria-label="Close"
           >
             <X className="h-5 w-5" />
@@ -150,7 +150,7 @@ export function EditPortfolioModal({ open, onClose, initial, onSave }: EditPortf
               id="portfolio-name"
               value={name}
               onChange={(e) => dispatch({ type: "setName", payload: e.target.value })}
-              className="h-11 w-full rounded-lg border border-[#262e35] bg-[#0f171e] px-3 text-sm text-white outline-none focus:border-[#24e394]"
+              className="h-11 w-full rounded-lg border border-[#273248] bg-[#0f1728] px-3 text-sm text-white outline-none focus:border-[#38e6b0]"
             />
           </div>
 
@@ -164,7 +164,7 @@ export function EditPortfolioModal({ open, onClose, initial, onSave }: EditPortf
               {wallets.map((w, i) => (
                 <li
                   key={`${w}-${i}`}
-                  className="flex min-h-[44px] items-center justify-between gap-2 rounded-lg border border-[#262e35] bg-[#0f171e] px-3 py-2"
+                  className="flex min-h-[44px] items-center justify-between gap-2 rounded-lg border border-[#273248] bg-[#0f1728] px-3 py-2"
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-mono text-xs text-white sm:text-sm">{w}</p>
@@ -173,7 +173,7 @@ export function EditPortfolioModal({ open, onClose, initial, onSave }: EditPortf
                   <button
                     type="button"
                     onClick={() => removeAt(i)}
-                    className="flex h-11 min-h-[44px] shrink-0 items-center rounded-lg px-3 text-sm text-[#f16e7f] hover:bg-[#2a1d22]"
+                    className="flex h-11 min-h-[44px] shrink-0 items-center rounded-lg px-3 text-sm text-[#f16e7f] hover:bg-[#2b1f28]"
                   >
                     Remove
                   </button>
@@ -191,13 +191,13 @@ export function EditPortfolioModal({ open, onClose, initial, onSave }: EditPortf
                   }
                 }}
                 placeholder="Enter a wallet address"
-                className="h-11 min-h-[44px] flex-1 rounded-lg border border-[#262e35] bg-[#0f171e] px-3 text-sm text-white outline-none placeholder:text-[#5c6b78] focus:border-[#24e394]"
+                className="h-11 min-h-[44px] flex-1 rounded-lg border border-[#273248] bg-[#0f1728] px-3 text-sm text-white outline-none placeholder:text-[#5c6b78] focus:border-[#38e6b0]"
               />
               <button
                 type="button"
                 onClick={addWallet}
                 disabled={wallets.length >= MAX_WALLETS}
-                className="h-11 min-h-[44px] shrink-0 rounded-lg border border-[#262e35] px-4 text-sm font-medium text-[#24e394] hover:bg-[#1a242d] disabled:opacity-40"
+                className="h-11 min-h-[44px] shrink-0 rounded-lg border border-[#273248] px-4 text-sm font-medium text-[#38e6b0] hover:bg-[#1a2840] disabled:opacity-40"
               >
                 Add
               </button>
@@ -206,18 +206,18 @@ export function EditPortfolioModal({ open, onClose, initial, onSave }: EditPortf
           </div>
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-[#262e35] px-5 py-4 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-[#273248] px-5 py-4 sm:flex-row sm:justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="h-11 min-h-[44px] rounded-lg border border-[#262e35] px-5 text-sm font-medium text-[#9aabba] hover:bg-[#1a242d]"
+            className="h-11 min-h-[44px] rounded-lg border border-[#273248] px-5 text-sm font-medium text-[#9aabba] hover:bg-[#1a2840]"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={handleSave}
-            className="h-11 min-h-[44px] rounded-lg bg-[#24e394] px-5 text-sm font-semibold text-[#06281c] hover:bg-[#45ecad]"
+            className="h-11 min-h-[44px] rounded-lg bg-[#38e6b0] px-5 text-sm font-semibold text-[#06281c] hover:bg-[#45ecad]"
           >
             Save changes
           </button>
@@ -226,3 +226,4 @@ export function EditPortfolioModal({ open, onClose, initial, onSave }: EditPortf
     </div>
   );
 }
+

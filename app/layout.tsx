@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { AppProviders } from "./providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Unified Multi-Chain Crypto Portfolio Dashboard",
+  title: "Dumore",
   description:
-    "Mobile-first dashboard starter for tracking multi-chain wallets and price feeds.",
+    "One calm place for your whole crypto life — track every chain, surface yield, fractionalise, and invest.",
 };
 
 export default function RootLayout({
@@ -26,9 +27,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full bg-[#0b1217] text-white antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full bg-[#090d14] text-white antialiased`}
     >
-      <body className="min-h-full bg-[#0b1217] text-white">{children}</body>
+      <body className="min-h-full bg-[#090d14] text-white">
+        <AppProviders>{children}</AppProviders>
+      </body>
     </html>
   );
 }
+

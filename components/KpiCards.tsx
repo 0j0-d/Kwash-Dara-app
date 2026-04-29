@@ -14,7 +14,7 @@ export function KpiCards({ items, isLoading = false }: KpiCardsProps) {
         {Array.from({ length: 4 }).map((_, index) => (
           <article
             key={`kpi-skeleton-${index}`}
-            className="bg-[#151d24] border border-[#262e35] rounded-lg p-5 flex flex-col gap-3 animate-pulse"
+            className="rounded-2xl border border-[#273248] bg-[#121c2d] p-5 flex flex-col gap-3 animate-pulse"
           >
             <div className="h-3 w-24 rounded bg-gray-800" />
             <div className="h-7 w-28 rounded bg-gray-800" />
@@ -26,26 +26,26 @@ export function KpiCards({ items, isLoading = false }: KpiCardsProps) {
   }
 
   return (
-    <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <section className="grid grid-cols-2 gap-2 lg:grid-cols-4">
       {items.map((item) => {
         const isUp = item.trend === "up";
         const isDown = item.trend === "down";
         return (
           <article
             key={item.label}
-            className="bg-[#151d24] border border-[#262e35] rounded-lg p-5 flex flex-col gap-2"
+            className="rounded-2xl border border-[#273248] bg-[#0f1728] p-3.5 flex flex-col gap-1.5"
           >
-            <div className="mb-3 flex items-center justify-between">
-              <p className="text-xs uppercase tracking-[0.16em] text-[#8fa0b2]">
+            <div className="mb-1 flex items-center justify-between">
+              <p className="text-[10px] uppercase tracking-[0.16em] text-[#8fa0b2]">
                 {item.label}
               </p>
-              <Wallet className="h-4 w-4 text-[#8fa0b2]" />
+              <Wallet className="h-3.5 w-3.5 text-[#a4b2c5]" />
             </div>
-            <p className="text-xl font-semibold text-white">{item.value}</p>
+            <p className="text-[40px] leading-[1] font-semibold text-white">{item.value}</p>
             <p
-              className={`mt-2 flex items-center gap-1 text-sm ${
+              className={`mt-0.5 flex items-center gap-1 text-[11px] ${
                 isUp
-                  ? "text-[#24e394]"
+                  ? "text-[#38e6b0]"
                   : isDown
                     ? "text-[#f16e7f]"
                     : "text-[#8fa0b2]"

@@ -3,7 +3,22 @@
 @source "../components/**/*.{js,ts,jsx,tsx,mdx}";
 @source "../lib/**/*.{js,ts,jsx,tsx,mdx}";
 
+:root {
+  --bg: #090d14;
+  --bg-elevated: #101827;
+  --card: #121c2d;
+  --card-muted: #18253a;
+  --border: #273248;
+  --text: #f4f7fb;
+  --text-muted: #91a0b8;
+  --primary: #6f7dff;
+  --mint: #38e6b0;
+}
+
 body {
-  background-color: #0b1217;
-  color: #f0f2f5;
+  background:
+    radial-gradient(60% 50% at 16% 0%, rgba(111, 125, 255, 0.16), transparent 72%),
+    radial-gradient(55% 45% at 85% 0%, rgba(56, 230, 176, 0.12), transparent 72%),
+    var(--bg);
+  color: var(--text);
 }

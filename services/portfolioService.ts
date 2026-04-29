@@ -263,18 +263,28 @@ function shouldDropToken(params: {
 function mergeTokenAliases(tokens: TokenHolding[]): TokenHolding[] {
   const merged = new Map<string, TokenHolding>();
   for (const t of tokens) {
-    const key = `${(t.chain ?? "Ethereum").toLowerCase()}::${t.symbol.toUpperCase()}`;
+    // Use chain + contract id for dedupe. Symbol-level collapsing can merge
+    // unrelated assets (same ticker, different contracts) and skew totals.
+    const key = `${(t.chain ?? "Ethereum").toLowerCase()}::${t.id.toLowerCase()}`;
     const existing = merged.get(key);
     if (!existing) {
       merged.set(key, t);
       continue;
     }
-    const keepExisting =
-      existing.usdValue > t.usdValue ||
-      (Math.abs(existing.usdValue - t.usdValue) < 0.000001 && existing.id <= t.id);
-    if (!keepExisting) {
-      merged.set(key, t);
-    }
+    const existingQty = existing.quantity ?? 0;
+    const nextQty = t.quantity ?? 0;
+    const totalQty = existingQty + nextQty;
+    const existingUnit = existing.unitPriceUsd ?? 0;
+    const nextUnit = t.unitPriceUsd ?? 0;
+    const weightedUnit =
+      totalQty > 0 ? (existingUnit * existingQty + nextUnit * nextQty) / totalQty : Math.max(existingUnit, nextUnit);
+    merged.set(key, {
+      ...existing,
+      usdValue: existing.usdValue + t.usdValue,
+      quantity: totalQty > 0 ? totalQty : existing.quantity ?? t.quantity,
+      unitPriceUsd: weightedUnit > 0 ? weightedUnit : existing.unitPriceUsd ?? t.unitPriceUsd,
+      balance: totalQty > 0 ? `${totalQty.toLocaleString("en-US", { maximumFractionDigits: 8 })} ${existing.symbol}` : existing.balance,
+    });
   }
   return Array.from(merged.values()).sort((a, b) => b.usdValue - a.usdValue);
 }
